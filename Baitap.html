@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài ki?m tra Google Form</title>
+  <style>
+    body {
+      font-family: sans-serif;
+    }
+    #warning {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 0, 0, 0.9);
+      color: white;
+      font-size: 20px;
+      text-align: center;
+      padding: 15px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <h2>Bài ki?m tra tr?c tuy?n</h2>
+  <p>?? Vui lòng không r?i kh?i tab trong khi làm bài.</p>
+
+  <iframe
+    src="https://docs.google.com/forms/d/1A4V8fiVKwzGrp-r33XbzYMbjMav-6keoQ9cFMDSJCXE/preview"
+    width="100%"
+    height="700"
+    style="border:none;"
+  ></iframe>
+
+  <div id="warning">?? B?n v?a r?i kh?i tab! Vui lòng quay l?i làm bài.</div>
+
+  <script>
+    const warning = document.getElementById("warning");
+
+    // Xin quy?n g?i thông báo
+    if ("Notification" in window && Notification.permission !== "granted") {
+      Notification.requestPermission();
+    }
+
+    function showWarning() {
+      warning.style.display = "block";
+      if (Notification.permission === "granted") {
+        new Notification("C?nh báo", {
+          body: "B?n v?a r?i kh?i tab ki?m tra!",
+          icon: "https://cdn-icons-png.flaticon.com/512/1828/1828843.png"
+        });
+      }
+    }
+
+    function hideWarning() {
+      warning.style.display = "none";
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") showWarning();
+      else hideWarning();
+    });
+  </script>
+</body>
+</html>
